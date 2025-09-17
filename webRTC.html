@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Browser-only WebRTC</title>
+</head>
+<body>
+    <h2>Simple WebRTC Video Chat (Manual)</h2>
+
+    <video id="localVideo" autoplay playsinline muted></video>
+    <video id="remoteVideo" autoplay playsinline></video>
+
+    <h3>Manual signaling</h3>
+    <textarea id="offerBox" placeholder="Paste Offer/Answer here" rows="5" cols="50"></textarea><br>
+    <button id="setRemoteBtn">Set Remote Description</button>
+
+    <script>
+        const localVideo = document.getElementById('localVideo');
+        const remoteVideo = document.getElementById('remoteVideo');
+        const offerBox = document.getElementById('offerBox');
+        const setRemoteBtn = document.getElementById('setRemoteBtn');
+
+        let pc = new RTCPeerConnection();
+        let localStream;
+
+        // 1. Get camera & mic
+        async function startLocalStream() {
+            localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+            localVideo.srcObject = localStream;
+            localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
+        }
+
+        // 2. Show remote video
+        pc.ontrack = event => {
+            remoteVideo.srcObject = event.streams[0];
+        };
+
+        // 3. ICE candidates log
+        pc.onicecandidate = event => {
+            if(event.candidate) console.log("New ICE candidate:", event.candidate);
+        };
+
+        startLocalStream();
+
+        // 4. Create Offer
+        window.createOffer = async () => {
+            const offer = await pc.createOffer();
+            await pc.setLocalDescription(offer);
+            console.log("Offer JSON (copy this to other peer):");
+            console.log(JSON.stringify(offer));
+        };
+
+        // 5. Create Answer (called on second peer)
+        window.createAnswer = async (offerJSON) => {
+            const offer = JSON.parse(offerJSON);
+            await pc.setRemoteDescription(offer);
+            const answer = await pc.createAnswer();
+            await pc.setLocalDescription(answer);
+            console.log("Answer JSON (send back to first peer):");
+            console.log(JSON.stringify(answer));
+        };
+
+        // 6. Set Remote Description manually
+        setRemoteBtn.onclick = async () => {
+            const data = JSON.parse(offerBox.value);
+            await pc.setRemoteDescription(data);
+        };
+    </script>
+</body>
+</html>

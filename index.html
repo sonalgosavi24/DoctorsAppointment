@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGQuickCare - Book Doctor Appointments Online</title>
+    <link rel="Stylesheet" href="stylesheet.css">
+
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .container2 {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: #3498db;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #3498db;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url(serachDoc.avif);
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 10rem 0 5rem;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* Appointment Form */
+        .appointment-form {
+            background: white;
+            max-width: 600px;
+            margin: 2rem auto 0;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: #2c3e50;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background-color: #3498db;
+            bottom: 0;
+            left: 25%;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #3498db;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        /* Doctors Section */
+        .doctors {
+            background-color: #ecf0f1;
+            padding: 4rem 0;
+        }
+        
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .doctor-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .doctor-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .doctor-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .doctor-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .doctor-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .doctor-info h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .doctor-info p.specialty {
+            color: #3498db;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .doctor-info p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 4rem 0;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 1rem;
+        }
+        
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            color: #2c3e50;
+            margin-bottom: 0.2rem;
+        }
+        
+        .author-info p {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        /* Call to Action */
+        .cta {
+            background-color: #3498db;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .form-popup
+	{
+ 		display:none;
+		position:fixed;
+		top:50%;
+		left:50%;
+		height:300px;
+		width:300px;
+		background-color:#f5f5f5;
+		text-align:center;
+		transform:translate(-50%,-50%);
+		border: 2px solid black;
+	}
+
+	form-popup .form-btn
+	{
+		padding:10px 15px;
+		border:none;
+		border-radius:5px;
+		cursor:pointer;
+	}
+		
+	form-popup .close-btn
+	
+	{
+		background-color: #e74c3c;
+		margin-left:10px;
+	}
+	
+
+        /* Footer */
+        footer {
+            background-color: #1a252f;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: #3498db;
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #3498db;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            .hero {
+                padding: 8rem 0 3rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+         .container {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+        }
+        .card {
+            width: 30%;
+            text-align: center;
+            border-radius: 5px;
+            padding: 15px;
+        }
+
+
+	.modal {
+      display: none; 
+      position: fixed; 
+      z-index: 1; 
+      left: 0;
+      top: 0;
+      width: 100%; 
+      height: 100%; 
+      overflow: auto;
+      background-color: rgba(0,0,0,0.5);
+    }
+
+    /* Modal Content */
+    .modal-content {
+      background-color: #fff;
+      margin: 10% auto;
+      padding: 20px;
+      border: 1px solid #888;
+      width: 90%;
+      max-width: 600px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: #000;
+    }
+
+    .doctor {
+      margin-bottom: 15px;
+    }
+
+
+	.modal2 {
+      display: none; 
+      position: fixed; 
+      z-index: 1; 
+      left: 0;
+      top: 0;
+      width: 100%; 
+      height: 100%; 
+      overflow: auto;
+      background-color: rgba(0,0,0,0.5);
+    }
+
+    /* Modal Content */
+    .modal-content2 {
+      background-color: #fff;
+      margin: 10% auto;
+      padding: 20px;
+      border: 1px solid #888;
+      width: 90%;
+      max-width: 600px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: #000;
+    }
+
+    .doctor {
+      margin-bottom: 15px;
+    }			
+      
+	.modal3 {
+      display: none; 
+      position: fixed; 
+      z-index: 1; 
+      left: 0;
+      top: 0;
+      width: 100%; 
+      height: 100%; 
+      overflow: auto;
+      background-color: rgba(0,0,0,0.5);
+    }
+
+    /* Modal Content */
+    .modal-content3 {
+      background-color: #fff;
+      margin: 10% auto;
+      padding: 20px;
+      border: 1px solid #888;
+      width: 90%;
+      max-width: 600px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: #000;
+    }
+
+    .doctor {
+      margin-bottom: 15px;
+    }  
+
+    </style>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+<link rel="stylesheet" href="stylesheet.css">
+
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container2">
+            <div class="header-content">
+                <a href="index.html" class="logo"><img src="logo.jfif" style="height:70px; width:80px;"></a>
+                <nav>
+                    <ul>
+			
+                        <li><a href="index.html" class="active">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><button class="btn btn-block" onclick="openForm()">Login</button></li>
+				<div class="form-popup" id="loginForm">
+					<h2 style=
+"text-align:center; background-color:lightblue; color:black">Login Form</h2><br><br>
+					<form>
+					<input type="text" id="un" placeholder="Username" required><br>
+					<input type="password" id="pw" placeholder="password" required>
+					<br>
+					<button type="submit" class="form-btn" onclick="lg()">Submit</button>
+					<button type="submit" class="form-btn close-btn" onclick="closeForm()">Close</button>
+					</form>
+				</div>
+					<script>
+						function openForm()
+						{
+							document.getElementById("loginForm").style.display="block";
+						}
+						function closeForm()
+						{
+							document.getElementById("loginForm").style.display="none";
+
+						}
+						function lg()
+						{
+							let u=document.getElementById("un").value;
+							let p=document.getElementById("pw").value;
+							if(u!="" && p!="")
+							alert("Welcome "+u+" Your Loging Succefull..!!");
+						}
+					</script>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container2">
+            <h1>Your Health Is Our Priority</h1>
+            <p>Book appointments with top doctors in your area quickly and easily. Quality healthcare when you need it.</p>
+            
+            <!-- Appointment Form -->
+            <div class="appointment-form">
+                <form action="#">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="specialty">Specialty</label>
+                            <select id="specialty" name="specialty">
+                                <option value="">Select a specialty</option>
+                                <option value="general">General Physician</option>
+                                <option value="cardiology">Cardiology</option>
+                                <option value="dermatology">Dermatology</option>
+                                <option value="pediatrics">Pediatrics</option>
+                                <option value="orthopedics">Orthopedics</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <select id="location" name="location">
+                                <option value="">Select location</option>
+                                <option value="central">Central Clinic</option>
+                                <option value="north">North Clinic</option>
+                                <option value="south">South Clinic</option>
+                                <option value="east">East Clinic</option>
+    
+                            <option value="west">West Clinic</option>
+                            </select>
+                        
+</div>
+  
+                  </div>
+                    
+<div class="form-group">
+                        <label for="date">Appointment Date</label>
+                        <input type="date" id="date" name="date">
+                    </div> 
+                    <a href="file:///D:/Documents/DA/Doctors.html"><input type="button" class="btn" value="Find Doctors"></button></a>
+                </form>
+            </div>
+        </div>
+    </section>
+
+ <center><marquee><h1 style="background-color:slideshow-container">SG QuickCare</h1></marquee>
+
+<div class="slideshow-container">
+        <div class="mySlides fade">
+           
+
+    <script src="script2.js"></script>
+</center>
+
+
+ <div class="container">
+        <div class="card"><div class="feature-card"">
+
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReqHc2iDNyG7JjAYKgDC-ReMpr2Gq6UkpYg24hirsKu--qjJLIiWg8mpeGcmAKmtZolh8&usqp=CAU" style="width:30px; hight:auto;">
+            <h3>TOP DOCTORS</h3>
+            <p>Click on Read More button to Meet Our Top Doctors</p>
+
+
+            <button class="btn" onclick="openModal()">Read More</button>
+			<div id="doctorModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2>Top Doctors</h2>
+      
+      <div class="doctor">
+        <h3>Dr. Sarah Johnson</h3>
+        <p>Cardiologist, Mayo Clinic</p>
+        <p>20+ years of experience in treating heart conditions.</p>
+      </div>
+
+      <div class="doctor">
+        <h3>Dr. Rahul Mehta</h3>
+        <p>Neurosurgeon, Johns Hopkins Hospital</p>
+        <p>Expert in minimally invasive brain surgery.</p>
+      </div>
+
+      <div class="doctor">
+        <h3>Dr. Emily Chen</h3>
+        <p>Pediatrician, Boston Children's Hospital</p>
+        <p>Renowned for child development and care research.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById("doctorModal").style.display = "block";
+    }
+
+    function closeModal() {
+      document.getElementById("doctorModal").style.display = "none";
+    }
+
+    // Close modal when clicking outside the content
+    window.onclick = function(event) {
+      const modal = document.getElementById("doctorModal");
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+
+        
+</div></div>
+
+        <div class="card"><div class="feature-card"">
+
+            <img src="https://media.gettyimages.com/id/160641679/photo/doctor-holding-clock.jpg?s=612x612&w=gi&k=20&c=fo-1JGpPquVWsmB_ujlcViJrIPncEZwlPAU3nM55Ido=" width="30px" alt="Opening Hours">
+            <h3>OPENING HOURS</h3>
+            <p>Click on Read More button to show Our opening Time.</p>
+           
+            <button class="btn" onclick="openModal2()">Read More</button>
+		<div id="doctorModal2" class="modal2">
+    <div class="modal-content2">
+      <span class="close" onclick="closeModal2()">&times;</span>
+     <!-- Inside the .modal-content div, add this below the doctors list -->
+
+<hr style="margin: 20px 0;">
+
+<h3>Opening Hours</h3>
+<ul style="list-style: none; padding-left: 0;">
+  <li><strong>Monday - Friday:</strong> 9:00 AM – 6:00 PM</li>
+  <li><strong>Saturday:</strong> 10:00 AM – 4:00 PM</li>
+  <li><strong>Sunday:</strong> Closed</li>
+</ul>
+
+    </div>
+  </div>
+
+  <script>
+    function openModal2() {
+      document.getElementById("doctorModal2").style.display = "block";
+    }
+
+    function closeModal2() {
+      document.getElementById("doctorModal2").style.display = "none";
+    }
+
+    // Close modal when clicking outside the content
+    window.onclick = function(event) {
+      const modal = document.getElementById("doctorModal2");
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+
+
+        </div></div>
+
+        <div class="card"><div class="feature-card"">
+
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJ0nlXM1HXpY4jWGs0sU8JBCAHS-DKhCag8w&s" width="40px" alt="Lab Room">
+            <h3>LABORATORY ROOM</h3>
+            <p>Click on Read More button to show Information about Laboratory service</p>
+
+           
+		<button class="btn" onclick="openModal3()">Read More</button>
+		<div id="doctorModal3" class="modal3">
+    <div class="modal-content3">
+      <span class="close" onclick="closeModal3()">&times;</span>
+     <hr style="margin: 20px 0;">
+
+<h3>Laboratory Room</h3>
+<p>
+  Our state-of-the-art laboratory is fully equipped with the latest diagnostic technology,
+  ensuring fast, accurate, and reliable test results.
+</p>
+<ul style="list-style: disc; padding-left: 20px;">
+  <li><strong>Advanced Equipment:</strong> Automated analyzers, hematology, and high-sensitivity testing tools.</li>
+  <li><strong>Certified Technicians:</strong> Skilled professionals ensuring precision and safety.</li>
+  <li><strong>Safety & Cleanliness:</strong> Sterile environment with strict hygiene protocols.</li>
+  <li><strong>Real-time Reporting:</strong> Quick turnaround with online access to results.</li>
+  <li><strong>Services Offered:</strong> Blood tests, pathology, microbiology, COVID-19 testing, and more.</li>
+</ul>
+
+    </div>
+  </div>
+
+  <script>
+    function openModal3() {
+      document.getElementById("doctorModal3").style.display = "block";
+    }
+
+    function closeModal3() {
+      document.getElementById("doctorModal3").style.display = "none";
+    }
+
+    // Close modal when clicking outside the content
+    window.onclick = function(event) {
+      const modal = document.getElementById("doctorModal3");
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+
+
+
+  
+</div></div>
+
+      
+    
+
+    <div >
+
+        <table style="border: 2px solid blcak;">
+
+            <tr><td>Thursday</td><td>24 Hours-Shift</td></tr>
+
+            <tr><td>Monday</td><td>09:00-21:00</td></tr>
+
+            <tr><td>Wednesday</td><td>09:00-20:00</td></tr>
+
+            <tr><td>Saturday</td><td>09:00-18:00</td></tr>
+
+            <tr><td>Sunday</td><td>10:00-19:00</td></tr>
+
+            <tr><td>Friday</td><td>12:00-23:00</td></tr>
+
+        </table>
+
+    </div></div>
+
+
+
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container2">
+            <div class="section-title">
+                <h2>Why Choose SGQuickcare</h2>
+                <p>We make healthcare accessible and convenient for everyone</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Easy Booking</h3>
+                    <p>Book appointments in just a few clicks, 24/7 from any device.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Expert Doctors</h3>
+                    <p>Access to highly qualified and experienced medical professionals.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Flexible Hours</h3>
+                    <p>Find appointments that fit your busy schedule, including evenings.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Reminders</h3>
+                    <p>Get automated reminders so you never miss an appointment.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-medical"></i>
+                    </div>
+                    <h3>Health Records</h3>
+                    <p>Secure access to your medical history and prescriptions.</p>
+                </div>
+                
+                <div class="feature-card">
+                    
+<div class="feature-icon">
+                        
+<i class="fas fa-comments"></i>
+                   
+ </div>
+                    <h3>Online Consultations</h3>
+                    <p>Virtual visits available for many specialties.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="doctors">
+ 
+       <div class="container2">
+
+            <div class="section-title">
+
+                <h2>Our Top Doctors</h2>
+                <p>Meet some of our highly qualified medical professionals</p>
+            </div>
+            
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <div class="doctor-img">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlPzl6iSRl0xHI2MLIKzAzD24qUDxPpBKQTrBzBJeL8O1hRo5feZuUSlnIWLfwtSccE9E&usqp=CAU" alt="Dr. Sarah Johnson">
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Sarah Johnson</h3>
+                        <p class="specialty">Cardiology</p>
+                        <p>With over 15 years of experience in heart health and preventive care.</p>
+                        <a href="http://localhost:8080/doctor/" class="btn">Book Appointment</a>
+                    </div>
+                </div>
+                
+                <div class="doctor-card">
+                    <div class="doctor-img">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRWBZ4w-YIT6JPYylKopCxCZPydhaQlzPH00pLMJvKYfmafoCDaeL72MDQ1P6KBoNv0Wo&usqp=CAU" alt="Dr. Michael Chen">
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Michael Chen</h3>
+                        <p class="specialty">Pediatrics</p>
+                        <p>Specializing in child development and adolescent medicine.</p>
+                        <a href="http://localhost:8080/Doctor/index.html" class="btn">Book Appointment</a>
+                    </div>
+                </div>
+                
+                <div class="doctor-card">
+                    <div class="doctor-img">
+                        <img src="https://www.shutterstock.com/image-photo/medical-concept-indian-beautiful-female-600nw-1635029716.jpg" alt="Dr. Priya Patel">
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Priya Patel</h3>
+                        <p class="specialty">Dermatology</p>
+                        <p>Expert in skin conditions and cosmetic dermatology procedures.</p>
+                        <a href="http://localhost:8080/Doctor/index.html" class="btn">Book Appointment</a>
+                    </div>
+                </div>
+                
+                <div class="doctor-card">
+                    <div class="doctor-img">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzl521Bp0NClCK6LcfOcskWQuagrUnnNC31x2PQGSVLcDI8JoKHFxr12vkT3dRvqA0JyM&usqp=CAU" alt="Dr. Robert Williams">
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Robert Williams</h3>
+                        <p class="specialty">Orthopedics</p>
+                        <p>Specializing in sports injuries and joint replacement.</p>
+                        <a href="http://localhost:8080/Doctor/index.html" class="btn">Book Appointment</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="doctors.html" class="btn">View All Doctors</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container2">
+            <div class="section-title">
+                <h2>What Our Patients Say</h2>
+                <p>Hear from people who have used our services</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>"I was able to book an appointment with a specialist within 24 hours when I was in pain. The doctor was excellent and the whole process was so smooth."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZLyxodbtkEjt5zs-cb3qKk7YfFtPBWVVPhGv-vv_c9SfSI4ISy_LJpN2qkNdXAoldKkU&usqp=CAU" alt="Jennifer K.">
+                        </div>
+                        <div class="author-info">
+                            <h4>Jennifer K.</h4>
+                            <p>Cardiology Patient</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>"As a busy mom, I love being able to book pediatric appointments online. The reminder system ensures I never forget an appointment for my kids."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://img.freepik.com/free-photo/expressive-woman-posing-outdoor_344912-3079.jpg" alt="Maria S.">
+                        </div>
+                        <div class="author-info">
+                            <h4>Maria S.</h4>
+                            <p>Parent of Pediatric Patient</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>"The online consultation feature saved me a trip to the clinic when I had the flu. The doctor called in a prescription to my local pharmacy - so convenient!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqiGDWxu58BS_M9_hloRMYzZ_f7LMEs8a6qA&s" alt="David T.">
+                        </div>
+                        <div class="author-info">
+                            <h4>David T.</h4>
+                            <p>Telemedicine Patient</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+        <div class="container2">
+            <h2>Ready to Take Control of Your Health?</h2>
+            <p>Join thousands of patients who have simplified their healthcare with SG Quickcare. Book your first appointment today.</p>
+            <a href="register.html" class="btn">Create Free Account</a>
+            <a href="doctors.html" class="btn btn-outline" style="margin-left: 1rem;">Find a Doctor</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container2">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>SG Quickcare</h3>
+                    <p>Your trusted partner in healthcare. We connect patients with the best doctors for convenient and quality medical care.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">General Consultation</a></li>
+                        <li><a href="#">Pediatric Care</a></li>
+                        <li><a href="#">Women's Health</a></li>
+</footer>
+</html>
+ 

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    
+    <title>Our Services | SG Quickcare</title>
+    
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+        }   
+        
+         /* Header Styles */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: #3498db;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #3498db;
+        }
+        .form-popup
+	{
+ 		display:none;
+		position:fixed;
+		top:50%;
+		left:50%;
+		height:300px;
+		width:300px;
+		background-color:#f5f5f5;
+		text-align:center;
+		transform:translate(-50%,-50%);
+		border: 2px solid black;
+	}
+
+	form-popup .form-btn
+	{
+		padding:10px 15px;
+		border:none;
+		border-radius:5px;
+		cursor:pointer;
+	}
+		
+	form-popup .close-btn
+	
+	{
+		background-color: #e74c3c;
+		margin-left:10px;
+	}
+	
+
+
+        
+            </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    
+        <header>
+       <a href="index.html" class="logo"><img src="logo.jfif" style="height:50px; width:70px;margin-left:70px;"></a>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Services.html">Services</a></li>
+		 <li><a href="Doctors.html">Doctors</a></li>
+		<li><a href="About.html">About</a></li>
+		<li><a href="contact.html">Contact</a></li>
+                 <li><button class="btn btn-block" onclick="openForm()">Login</button></li>
+				<div class="form-popup" id="loginForm">
+					<h2 style=
+"text-align:center; background-color:lightblue; color:black">Login Form</h2><br><br>
+					<form>
+					<input type="text" placeholder="Username" required><br>
+					<input type="password" placeholder="password" required>
+					<br>
+					<button type="submit" class="form-btn" onclick="lg()">Submit</button>
+					<button type="submit" class="form-btn close-btn" onclick="closeForm()">Close</button><div class="form-popup" id="loginForm">
+					<h2 style=
+"text-align:center; background-color:lightblue; color:black">Login Form</h2><br><br>
+					<form>
+					<input type="text" id="un" placeholder="Username" required><br>
+					<input type="password" id="pw" placeholder="password" required>
+					<br>
+					<button type="submit" class="form-btn" onclick="lg()">Submit</button>
+					<button type="submit" class="form-btn close-btn" onclick="closeForm()">Close</button>
+					</form>
+				</div>
+					<script>
+						function openForm()
+						{
+							document.getElementById("loginForm").style.display="block";
+						}
+						function closeForm()
+						{
+							document.getElementById("loginForm").style.display="none";
+
+						}
+						function lg()
+						{
+							let u=document.getElementById("un").value;
+							let p=document.getElementById("pw").value;
+							if(u!="" && p!="")
+							alert("Welcome "+u+" Your Loging Succefull..!!");
+						}
+					</script>
+            </ul>
+        </nav>
+        </header>
+            
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1><br>Our Healthcare Services</h1>
+            <p>Discover our comprehensive range of medical services designed to meet all your healthcare needs with convenience and excellence.</p>
+            <a href="#services" class="btn">Explore Services</a>
+        </div>
+    </section>
+<!--service info -->
+<section class="services">
+        <h2>OUR <span>SERVICES</span></h2>
+        <div class="service-container">
+            <div class="service-box" >
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTG9-tpQ_wO6XkOuZOur_Ut8490OhLmwX1TXA&s" alt="Free Checkup">
+                <h3>Free Checkup</h3>
+                <p> Provide Free Doctor checkup by Us</p>
+                <a href="#" class="btn">Learn More</a>
+            </div>
+            <div class="service-box">
+                <img src="https://static.vecteezy.com/system/resources/previews/008/688/096/non_2x/ambulance-logo-free-vector.jpg" alt="24/7 Ambulance">
+                <h3>24/7 Ambulance</h3>
+                <p>Our Website provide any time and fast ambulance system</p>
+                <a href="#" class="btn">Learn More</a>
+            </div>
+            <div class="service-box">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIfisGSOAogUKFfdGogr2ygy2LYCS1dp0bWg&s" alt="Medicines">
+                <h3>Medicines</h3>
+                <p>Provide Best Medice for our petient with minimum cost</p>
+                <a href="#" class="btn">Learn More</a>
+            </div>
+            <div class="service-box">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAPvb4i7_qlgRz9gkN4VJh2op1tTIR2Y4UTw&s" alt="Bed Facility">
+                <h3>Bed Facility</h3>
+                <p>Bed Facility is Available </p>
+                <a href="#" class="btn">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Medical Services</h2>
+                <p>We offer a wide range of healthcare services to keep you and your family healthy.</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjxCG8C07cITxR_7xX7E_20bMnKWfyyr47MgMAl6ANJefqhN3tdhltt1Nan_M697VZUVo&usqp=CAU" alt="General Consultation">
+                    </div>
+                    <div class="service-content">
+                        <h3>General Consultation</h3>
+                        <p>Comprehensive health assessments and treatment plans for common illnesses and chronic conditions.</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9udqpBz5Nud94RhnCpwPTiGquirtd5ZTpwXe5bIV3nkJBN8v7w0ziRbrCdowVjPKeLA4&usqp=CAU" alt="Pediatric Care">
+                    </div>
+                    <div class="service-content">
+                        <h3>Pediatric Care</h3>
+                        <p>Specialized healthcare for infants, children, and adolescents with child-friendly approaches.</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWdg6cQsZqXwIDG3tlybcWWdT-VccclQSSCF31-Xw0DZ9ZyyazAA3-lbaQZyZN0vLJw30&usqp=CAU" alt="Women's Health">
+                    </div>
+                    <div class="service-content">
+                        <h3>Women's Health</h3>
+                        <p>Comprehensive care including gynecology, obstetrics, and preventive health services for women.</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src=" https://www.future-doctor.de/wp-content/uploads/2024/07/shutterstock_2287970253.jpg.webp" alt="Cardiology">
+                    </div>
+                    <div class="service-content">
+                        <h3>Cardiology</h3>
+                        <p>Specialized care for heart conditions including diagnostic tests and treatment plans.</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLJED5mPcJsLWi29hGj1OaoTR5OOePA5-iIA&s" alt="Dermatology">
+                    </div>
+                    <div class="service-content">
+                        <h3>Dermatology</h3>
+                        <p>Diagnosis and treatment of skin conditions, including cosmetic dermatology services.</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://media.istockphoto.com/id/1300135866/photo/panic-attack-menopause-woman-stressful-depressed-ptsd-patient-with-anxiety-disorder-having.jpg?s=612x612&w=0&k=20&c=WUV1-H93QhkPBM1Uzxc8yZOZlUA8KuC8Iybmoy6t4-Q=" alt="Mental Health">
+                    </div>
+                    <div class="service-content">
+                        <h3>Mental Health</h3>
+                        <p>Counseling and psychiatric services for mental wellbeing and emotional health.</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose Us</h2>
+                <p>We are committed to providing exceptional healthcare services with these key benefits</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Expert Doctors</h3>
+                    <p>Our team consists of highly qualified and experienced medical professionals.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>24/7 Availability</h3>
+                    <p>Book appointments anytime with our easy-to-use online platform.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Easy Scheduling</h3>
+                    <p>Simple and convenient appointment booking at your fingertips.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Comprehensive Care</h3>
+                    <p>From diagnosis to treatment, we cover all aspects of your health.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>SG Quickcare</h3>
+                    <p>Your trusted partner in healthcare. We connect patients with the best doctors for convenient and quality medical care.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">General Consultation</a></li>
+                        <li><a href="#">Pediatric Care</a></li>
+                        <li><a href="#">Women's Health</a></li>
+                        <li><a href="#">Cardiology</a></li>
+                        <li><a href="#">Dermatology</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Medical Drive, Health City</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@medappoint.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 SG Quickcare. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

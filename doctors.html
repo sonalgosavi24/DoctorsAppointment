@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Doctors - Healthcare Appointment System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), 
+                        url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .search-bar {
+            margin: 2rem auto;
+            max-width: 600px;
+        }
+        
+        .search-bar input {
+            width: 70%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+        }
+        
+        .search-bar button {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .search-bar button:hover {
+            background-color: #2980b9;
+        }
+        
+        .doctors-section {
+            padding: 3rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            margin: 0.5rem;
+            background-color: var(--light-color);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .doctor-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .doctor-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .doctor-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .doctor-card:hover .doctor-img img {
+            transform: scale(1.05);
+        }
+        
+        .doctor-info {
+            padding: 1.5rem;
+        }
+        
+        .doctor-info h3 {
+            margin: 0;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+        
+        .doctor-info .specialty {
+            color: var(--secondary-color);
+            font-weight: 500;
+            margin: 0.5rem 0;
+            display: block;
+        }
+        
+        .doctor-info .rating {
+            color: #f39c12;
+            margin-bottom: 1rem;
+        }
+        
+        .doctor-info .availability {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: #27ae60;
+        }
+        
+        .doctor-info .availability i {
+            margin-right: 0.5rem;
+        }
+        
+        .doctor-info p {
+            margin: 0.5rem 0;
+            color: #7f8c8d;
+        }
+        
+        .action-btns {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+        
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-profile {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+        }
+        
+        .btn-profile:hover {
+            background-color: #bdc3c7;
+        }
+        
+        .btn-book {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-book:hover {
+            background-color: #2980b9;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .social-links {
+            margin: 1rem 0;
+        }
+        
+        .social-links a {
+            color: white;
+            margin: 0 0.5rem;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.5rem;
+            }
+            
+            .search-bar {
+                flex-direction: column;
+            }
+            
+            .search-bar input {
+                width: 100%;
+                border-radius: 4px;
+                margin-bottom: 0.5rem;
+            }
+            
+            .search-bar button {
+                width: 100%;
+                border-radius: 4px;
+            }
+            
+            .doctors-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                  <a href="index.html" class="logo"><img src="logo.jfif" style="height:70px; width:80px;"></a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="doctors.html" class="active">Doctors</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="login.html" class="btn-login">Login</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>Find the Right Doctor for You</h1>
+            <p>Browse our network of highly qualified healthcare professionals</p>
+            <div class="search-bar">
+                <input type="text" placeholder="Search by doctor name, specialty, or condition...">
+                <button><i class="fas fa-search"></i> Search</button>
+            </div>
+        </div>
+    </section>
+    
+    <section class="doctors-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Specialist Doctors</h2>
+            </div>
+            
+            <div class="filters">
+                <button class="filter-btn active" data-specialty="all">All Specialties</button>
+                <button class="filter-btn" data-specialty="cardiology">Cardiology</button>
+                <button class="filter-btn" data-specialty="neurology">Neurology</button>
+                <button class="filter-btn" data-specialty="pediatrics">Pediatrics</button>
+                <button class="filter-btn" data-specialty="orthopedics">Orthopedics</button>
+                <button class="filter-btn" data-specialty="dermatology">Dermatology</button>
+            </div>
+            
+            <div class="doctors-grid" id="doctorsContainer">
+                <!-- Doctor cards will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">SS<span>QuickCare</span></div>
+                <p>Quality healthcare made simple and accessible</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <p>&copy; 2023 Healthcare Appointment System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Sample data - in a real app, this would come from your database
+        const doctors = [
+            {
+                id: 1,
+                name: "Dr. Sarah Johnson",
+                specialty: "Cardiology",
+                image: src= "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                rating: 4.8,
+                reviews: 124,
+                experience: "12 years",
+                education: "MD, Harvard Medical School",
+                availability: "Available tomorrow",
+                bio: "Specializes in interventional cardiology with extensive experience in coronary artery disease management."
+            },
+            {
+                id: 2,
+                name: "Dr. Michael Chen",
+                specialty: "Neurology",
+                image: "https://images.unsplash.com/photo-1579684453423-f84349ef60b0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                rating: 4.9,
+                reviews: 98,
+                experience: "15 years",
+                education: "MD, Johns Hopkins University",
+                availability: "Available today",
+                bio: "Expert in treating migraines, epilepsy, and neurodegenerative disorders with a patient-centered approach."
+            },
+            {
+                id: 3,
+                name: "Dr. Emily Rodriguez",
+                specialty: "Pediatrics",
+                image: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                rating: 4.7,
+                reviews: 156,
+                experience: "8 years",
+                education: "MD, Stanford University",
+                availability: "Available next week",
+                bio: "Passionate about child health and development with special interest in pediatric immunology."
+            },
+            {
+                id: 4,
+                name: "Dr. James Wilson",
+                specialty: "Orthopedics",
+                image: "https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                rating: 4.6,
+                reviews: 87,
+                experience: "18 years",
+                education: "MD, Mayo Clinic",
+                availability: "Available tomorrow",
+                bio: "Specializes in sports medicine and joint replacement surgeries with minimally invasive techniques."
+            },
+            {
+                id: 5,
+                name: "Dr. Olivia Patel",
+                specialty: "Dermatology",
+                image: "https://images.unsplash.com/photo-1579684453423-f84349ef60b0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                rating: 4.9,
+                reviews: 203,
+                experience: "10 years",
+                education: "MD, University of Pennsylvania",
+                availability: "Available today",
+                bio: "Expert in cosmetic and medical dermatology with focus on skin cancer prevention and treatment."
+            },
+            {
+                id: 6,
+                name: "Dr. Robert Kim",
+                specialty: "Cardiology",
+                image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                rating: 4.8,
+                reviews: 112,
+                experience: "14 years",
+                education: "MD, Columbia University",
+                availability: "Available next week",
+                bio: "Specializes in heart failure management and cardiac imaging with extensive research background."
+            }
+        ];
+        
+        // Function to render doctor cards
+        function renderDoctors(doctorsToRender) {
+            const container = document.getElementById('doctorsContainer');
+            container.innerHTML = '';
+            
+            doctorsToRender.forEach(doctor => {
+                const card = document.createElement('div');
+                card.className = 'doctor-card';
+                card.innerHTML = `
+                    <div class="doctor-img">
+                        <img src="${doctor.image}" alt="${doctor.name}">
+                    </div>
+                    <div class="doctor-info">
+                        <h3>${doctor.name}</h3>
+                        <span class="specialty">${doctor.specialty}</span>
+                        <div class="rating">
+                            ${'<i class="fas fa-star"></i>'.repeat(Math.floor(doctor.rating))}
+                            ${doctor.rating % 1 >= 0.5 ? '<i class="fas fa-star-half-alt"></i>' : ''}
+                            <span> (${doctor.reviews} reviews)</span>
+                        </div>
+                        <div class="availability">
+                            <i class="fas fa-calendar-check"></i> ${doctor.availability}
+                        </div>
+                        <p>${doctor.bio}</p>
+                        <p><strong>Experience:</strong> ${doctor.experience}</p>
+                        <p><strong>Education:</strong> ${doctor.education}</p>
+                        <div class="action-btns">
+                            <button class="btn btn-profile" onclick="viewProfile(${doctor.id})">View Profile</button>
+                            <button class="btn btn-book" onclick="bookAppointment(${doctor.id})">Book Now</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        
+        // Filter doctors by specialty
+        function filterDoctors(specialty) {
+            if (specialty === 'all') {
+                renderDoctors(doctors);
+            } else {
+                const filtered = doctors.filter(doctor => doctor.specialty.toLowerCase() === specialty);
+                renderDoctors(filtered);
+            }
+        }
+        
+        // Search functionality
+        function searchDoctors(query) {
+            const filtered = doctors.filter(doctor => 
+                doctor.name.toLowerCase().includes(query.toLowerCase()) || 
+                doctor.specialty.toLowerCase().includes(query.toLowerCase()) ||
+                doctor.bio.toLowerCase().includes(query.toLowerCase())
+            );
+            renderDoctors(filtered);
+        }
+        
+        // View doctor profile
+        function viewProfile(doctorId) {
+            // In a real app, this would redirect to a doctor profile page
+            console.log(`Viewing profile for doctor ID: ${doctorId}`);
+            alert(`Redirecting to doctor profile page for ID: ${doctorId}`);
+        }
+        
+        // Book appointment
+        function bookAppointment(doctorId) {
+            // In a real app, this would redirect to booking page
+            window.location.href="http://localhost:8080/Doctor/index.html";
+        }
+        
+        // Initialize page with all doctors
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDoctors(doctors);
+            
+            // Set up filter buttons
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    const specialty = button.dataset.specialty;
+                    filterDoctors(specialty);
+                });
+            });
+            
+            // Set up search functionality
+            const searchInput = document.querySelector('.search-bar input');
+            const searchButton = document.querySelector('.search-bar button');
+            
+            searchButton.addEventListener('click', () => {
+                searchDoctors(searchInput.value);
+            });
+            
+            searchInput.addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') {
+                    searchDoctors(searchInput.value);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
